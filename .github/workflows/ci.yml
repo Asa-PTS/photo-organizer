@@ -16,8 +16,8 @@ jobs:
       - run: swift test
 
   build-app:
-    # macOS minutes count 10x against the free allowance, so this runs only when the app changes or on demand.
-    if: github.event_name == 'workflow_dispatch' || contains(join(github.event.commits.*.modified, ','), 'App/') || contains(join(github.event.commits.*.added, ','), 'App/')
+    # macOS minutes count 10x against the free allowance, so this skips pull requests.
+    if: github.event_name != 'pull_request'
     needs: core-tests
     runs-on: macos-15
     steps:
