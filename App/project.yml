@@ -1,4 +1,5 @@
-# XcodeGen spec. On a Mac: `brew install xcodegen && cd App && xcodegen` then open PhotoOrganizer.xcodeproj.
+# XcodeGen spec. The "Generate Xcode project" workflow turns this into App/PhotoOrganizer.xcodeproj and commits it.
+# Change the bundle id below to something unique to you (free Apple IDs need a bundle id nobody else has used).
 name: PhotoOrganizer
 options:
   bundleIdPrefix: com.photoorganizer
