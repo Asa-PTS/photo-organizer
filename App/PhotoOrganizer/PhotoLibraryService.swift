@@ -88,9 +88,8 @@ final class PhotoLibraryService: NSObject, PHPhotoLibraryChangeObserver {
         else { return nil }
         do {
             var delta = Delta()
-            let changes = try PHPhotoLibrary.shared().fetchPersistentChanges(since: token)
-            changes.enumerateChanges { change, _ in
-                guard let details = try? change.changeDetails(for: .asset) else { return }
+            for change in try PHPhotoLibrary.shared().fetchPersistentChanges(since: token) {
+                guard let details = try? change.changeDetails(for: PHObjectType.asset) else { continue }
                 delta.inserted += details.insertedLocalIdentifiers
                 delta.contentChanged += details.updatedLocalIdentifiers
                 delta.removed += details.deletedLocalIdentifiers
