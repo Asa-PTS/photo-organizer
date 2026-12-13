@@ -1,0 +1,31 @@
+# XcodeGen spec. On a Mac: `brew install xcodegen && cd App && xcodegen` then open PhotoOrganizer.xcodeproj.
+name: PhotoOrganizer
+options:
+  bundleIdPrefix: com.photoorganizer
+  deploymentTarget:
+    iOS: "17.0"
+packages:
+  PhotoOrganizerCore:
+    path: ..
+targets:
+  PhotoOrganizer:
+    type: application
+    platform: iOS
+    sources: [PhotoOrganizer]
+    dependencies:
+      - package: PhotoOrganizerCore
+    scheme: {}
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.photoorganizer.app
+        SWIFT_VERSION: "5.10"
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+    info:
+      path: PhotoOrganizer/Info.plist
+      properties:
+        UIBackgroundModes: [processing]
+        BGTaskSchedulerPermittedIdentifiers: [com.photoorganizer.scan]
+        NSPhotoLibraryUsageDescription: "Photo Organizer looks through your library on this iPhone to find duplicates and suggest albums. Nothing leaves your phone."
+        NSPhotoLibraryAddUsageDescription: "Photo Organizer adds photos to albums you approve."
+        UILaunchScreen: {}
